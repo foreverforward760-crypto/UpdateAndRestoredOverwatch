@@ -1,5 +1,5 @@
 """
-v5 Calibration Engine – learns structure from data
+v5 Centroid Update Prototype — experimental heuristic, not a validated learner
 """
 
 import numpy as np
@@ -48,10 +48,7 @@ class SAPCalibrationEngine:
 
     def update(self, x, true_stage):
         """
-        Online learning step:
-        - pulls centroid toward observed data
-        - pushes away incorrect centroids
-        - enforces stability constraint
+        Prototype centroid update step using the supplied target label. The update is heuristic and has not been validated against real data.
         """
 
         x = np.array(x, dtype=float)
@@ -72,7 +69,7 @@ class SAPCalibrationEngine:
 
     def apply_stability_penalty(self):
         """
-        Prevent collapse / divergence of representation manifold
+        Apply a fixed heuristic perturbation when adjacent centroids are close; this is not a proven stability guarantee
         """
 
         for i in range(len(self.params.centroids) - 1):
