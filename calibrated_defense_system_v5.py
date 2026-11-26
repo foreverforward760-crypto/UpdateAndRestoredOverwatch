@@ -1,46 +1,46 @@
 """
-v5 Probabilistic Defense System
+Experimental state-flag mapper for the LUMINARK v5 prototype.
+
+The returned labels are rule-based interpretations of uncalibrated softmax
+scores and a placeholder trap score. They are not safety, security, dispatch,
+or operational instructions.
 """
+
 
 class DefenseSystemV5:
     def analyze(self, probs, entropy, trap_score):
-
         p7, p8, p9 = probs[7], probs[8], probs[9]
-
-        uncertainty = entropy
-
-        # learned thresholds replaced with probabilistic logic
 
         if p8 > 0.55 and trap_score > 70:
             return {
-                "state": "CRITICAL",
-                "action": "INTERVENE",
-                "confidence": p8
+                "state": "STAGE8_HEURISTIC_FLAG",
+                "action": "MANUAL_REVIEW",
+                "confidence": float(p8),
             }
 
-        if uncertainty > 2.2:
+        if entropy > 2.2:
             return {
-                "state": "UNCERTAIN",
-                "action": "HOLD",
-                "confidence": 1.0 - uncertainty / 3.0
+                "state": "UNCERTAINTY_HIGH",
+                "action": "MANUAL_REVIEW",
+                "confidence": float(max(0.0, 1.0 - entropy / 3.0)),
             }
 
         if p9 > 0.6:
             return {
-                "state": "STABLE_HIGH_FLOW",
-                "action": "ALLOW",
-                "confidence": p9
+                "state": "STAGE9_HEURISTIC_FLAG",
+                "action": "NO_OPERATIONAL_ACTION",
+                "confidence": float(p9),
             }
 
         if p7 > 0.6:
             return {
-                "state": "INSTABILITY",
-                "action": "DAMPEN",
-                "confidence": p7
+                "state": "STAGE7_HEURISTIC_FLAG",
+                "action": "MANUAL_REVIEW",
+                "confidence": float(p7),
             }
 
         return {
-            "state": "NORMAL",
-            "action": "NONE",
-            "confidence": max(probs)
+            "state": "NO_HEURISTIC_FLAG",
+            "action": "NO_OPERATIONAL_ACTION",
+            "confidence": float(max(probs)),
         }
