@@ -1,6 +1,6 @@
 """
-SAP v5 – Learned Canonical Parameters
-Replaces fixed centroids with trainable embeddings under stability constraints.
+SAP v5 – Experimental Centroid Parameters
+Centroids can be adjusted by the prototype update loop. Weights and temperature are fixed constants in the current implementation; this is not a trained or calibrated model.
 """
 
 import numpy as np
@@ -27,10 +27,10 @@ class SAPLearnedParameters:
                 [8.0, 2.0, 8.5, 1.5, 1.5],
             ], dtype=float)
 
-        # Learnable weights (initialized from v4)
+        # Fixed prototype weights (not updated by the current training loop)
         self.weights = np.array([1.0, 1.5, 1.5, 1.0, 0.8], dtype=float)
 
-        # Temperature (calibrated)
+        # Fixed softmax temperature (not calibrated from data)
         self.temperature = 0.5
 
     def project_constraints(self):
